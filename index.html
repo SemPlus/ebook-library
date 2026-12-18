@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#222126">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Ebook Library">
+<title>Ebook Library</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 10.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zm0-6c-.83 0-1.5.67-1.5 1.5S3.17 7.5 4 7.5 5.5 6.83 5.5 6 4.83 4.5 4 4.5zm0 12c-.83 0-1.5.68-1.5 1.5s.68 1.5 1.5 1.5 1.5-.68 1.5-1.5-.67-1.5-1.5-1.5zM7 19h14v-2H7v2zm0-6h14v-2H7v2zm0-8v2h14V5H7z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M19 13H5v-2h14v2z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+  <symbol id="i-two" viewBox="0 0 24 24"><path d="M2 4h9.2v16H2zM12.8 4H22v16h-9.2z"/></symbol>
+  <symbol id="i-one" viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M15.5 1h-8C6.12 1 5 2.12 5 3.5v17C5 21.88 6.12 23 7.5 23h8c1.38 0 2.5-1.12 2.5-2.5v-17C18 2.12 16.88 1 15.5 1zm-4 21c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5-4H7V4h9v14z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+</svg>
+
+<main id="gate" hidden></main>
+
+<section id="home" hidden>
+  <header>
+    <div class="where"><small id="count"></small><b>Ebook Library</b></div>
+    <button class="ico" id="codeBtn" aria-label="Il mio codice" title="Il codice di questo dispositivo"><svg><use href="#i-phone"/></svg></button>
+  </header>
+  <div id="shelf"></div>
+  <div id="empty" hidden><span><svg><use href="#i-book"/></svg></span><b>Ancora nessun libro</b><p>Sul PC, clic destro sul libro, poi "Send to my phone or tablet". Apri qui il file che ottieni.</p></div>
+  <button id="addBtn" class="fill big"><svg><use href="#i-plus"/></svg>Apri file</button>
+</section>
+
+<section id="reader" hidden>
+  <header id="bar">
+    <button class="ico white" id="backBtn" aria-label="Torna alla libreria" title="Libreria (Esc)"><svg><use href="#i-back"/></svg></button>
+    <button class="ico index" id="indexBtn" aria-label="Indice" title="Indice (I)"><svg><use href="#i-list"/></svg></button>
+    <div class="where"><small id="whereText"></small><b id="bookTitle"></b></div>
+    <button class="ico" id="findBtn" aria-label="Cerca" title="Cerca nel libro (Ctrl+F)"><svg><use href="#i-search"/></svg></button>
+    <button class="ico" id="markBtn" aria-label="Segnalibro" title="Segnalibro (B)"><svg><use href="#i-mark"/></svg></button>
+    <button class="ico" id="spreadBtn" aria-label="Una o due pagine" title="Una o due pagine (D)"><svg><use href="#i-two"/></svg></button>
+  </header>
+  <div id="stage">
+    <div id="spread"><img id="pageL" alt="" draggable="false"><img id="pageR" alt="" draggable="false"><i id="spine"></i></div>
+    <div id="zoom"><button class="ico" id="zoomOut" aria-label="Rimpicciolisci"><svg><use href="#i-minus"/></svg></button><button class="ico" id="zoomIn" aria-label="Ingrandisci"><svg><use href="#i-plus"/></svg></button></div>
+  </div>
+  <div id="dim" hidden></div>
+  <aside id="side" hidden>
+    <button class="ico green" id="closeSide" aria-label="Chiudi"><svg><use href="#i-close"/></svg></button>
+    <div id="sideHead"><span><img id="sideCover" alt=""></span><div><small id="sideNote"></small><h2 id="sideTitle"></h2><p><svg><use href="#i-book"/></svg><span id="sidePages"></span><svg><use href="#i-mark"/></svg><span id="sideMarks"></span></p></div></div>
+    <nav id="tabs"><button data-tab="index">Indice</button><button data-tab="marks">Segnalibri</button><button data-tab="search">Cerca</button></nav>
+    <form id="sideForm"><input id="sideInput" autocomplete="off" enterkeyhint="go"><button class="pill" id="sideGo">Vai</button></form>
+    <div id="sideList"></div>
+  </aside>
+</section>
+
+<dialog id="dlg"></dialog>
+<input type="file" id="fileIn" hidden>
+<div id="toast" role="status" hidden></div>
+<noscript>Per leggere serve JavaScript attivo.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
