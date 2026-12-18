@@ -27,10 +27,15 @@ async function start() {
   home();
 }
 async function showCode(first) {
-  const c = await store.code(), cp = btn('pill', 'Copia il codice', () => copy(c, cp));
+  const c = await store.code(), cp = btn('pill' + (navigator.share ? ' quiet' : ''), 'Copia il codice', () => copy(c, cp));
+  // Sharing sends the code to the PC in one tap (WhatsApp, Mail, Phone Link...). It is not a secret: it only says where books may go.
+  const send = navigator.share && btn('pill', 'Manda al PC', () => navigator.share({ title: 'Codice di Ebook Library', text: c }).catch(() => { }));
   const kids = [el('h1', { textContent: first ? 'Collega questo dispositivo al tuo PC' : 'Il codice di questo dispositivo' }),
-    el('p', { textContent: 'Sul PC apri Ebook Library, premi il telefono in alto a destra e incolla questo codice. Poi, clic destro su un libro e "Send to my phone or tablet": il file che ottieni si apre solo qui.' }),
-    el('div', { className: 'joincode', textContent: c }), cp];
+    el('p', { textContent: navigator.share
+      ? 'Premi "Manda al PC" e manda il codice a te stesso, per esempio con WhatsApp o Mail. Sul PC copialo e apri Ebook Library, poi il telefono in alto a destra: si collega da solo.'
+      : 'Copia il codice e portalo sul PC. Lì apri Ebook Library, poi il telefono in alto a destra: con il codice copiato si collega da solo.' }),
+    el('p', { className: 'hint', textContent: 'Poi, sul PC, clic destro su un libro e "Send to my phone or tablet": il file che ottieni si apre solo qui.' }),
+    el('div', { className: 'joincode', textContent: c }), el('div', { className: 'codebtns' }, send, cp)];
   if (first) {
     show('gate');
     $('gate').replaceChildren(el('form', { onsubmit: e => e.preventDefault() }, ...kids, el('div', { className: 'start' }, btn('fill', 'Apri il file del libro', addBook), btn('plain', 'Ho già fatto, vai alla libreria', () => { localStorage.setItem('linked', '1'); home(); }))));
